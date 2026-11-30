@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3000
+    },
+    {
+      "name": "dev-sem-login",
+      "runtimeExecutable": "env",
+      "runtimeArgs": ["DEV_AUTH_BYPASS=1", "npm", "run", "dev", "--", "-p", "3001"],
+      "port": 3001
+    }
+  ]
+}

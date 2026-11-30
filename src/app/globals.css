@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Paleta azul e preto, com efeito de vidro (liquid glass) */
+:root {
+  --shell: #050608; /* moldura preta em volta do painel */
+  --bg: #f3f5fa;
+  --card: #ffffff;
+  --line: #e4e8f1;
+  --fg: #0b1020;
+  --muted: #5e6a85;
+  --subtle: #f6f8fc;
+  --accent: #1f5eff;
+  --accent-soft: #e8efff;
+  --success: #047857;
+  --success-soft: #ecfdf5;
+  --danger: #c0262d;
+  --danger-soft: #fdf1f2;
+  --warning: #b45309;
+  --warning-soft: #fffbeb;
+  --chart-1: #1f5eff;
+  --chart-2: #0b1020;
+  --chart-grid: #edf0f6;
+
+  /* vidro claro (cartões) */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --glass-ring: rgba(15, 30, 80, 0.07);
+  --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 10px 30px -12px rgba(16, 36, 94, 0.18);
+
+  /* funil */
+  --funnel-bg: #ffffff;
+  --funnel-line: #e7ebf3;
+  --funnel-fg: #0b1020;
+  --funnel-muted: #5e6a85;
+  --funnel-main: #1f5eff;
+  --funnel-main-2: #0a2a9e;
+  --funnel-band-1: #6f9bff;
+  --funnel-band-2: #b9cdff;
+  --funnel-glow: rgba(31, 94, 255, 0.28);
+  --funnel-drop: #d92d3a;
+}
+
+.dark {
+  --shell: #000000;
+  --bg: #080a10;
+  --card: #10141d;
+  --line: #1d2433;
+  --fg: #e9edf7;
+  --muted: #8d97ad;
+  --subtle: #0c1018;
+  --accent: #4d84ff;
+  --accent-soft: #0e1d44;
+  --success: #34d399;
+  --success-soft: #052e22;
+  --danger: #ff6b74;
+  --danger-soft: #3b0d10;
+  --warning: #fbbf24;
+  --warning-soft: #3a2a05;
+  --chart-1: #4d84ff;
+  --chart-2: #e9edf7;
+  --chart-grid: #182030;
+
+  --glass-bg: rgba(18, 23, 34, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.07);
+  --glass-ring: rgba(0, 0, 0, 0.4);
+  --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 12px 32px -14px rgba(0, 0, 0, 0.7);
+
+  --funnel-bg: #0d111a;
+  --funnel-line: #1b2232;
+  --funnel-fg: #e9edf7;
+  --funnel-muted: #8d97ad;
+  --funnel-main: #3b74ff;
+  --funnel-main-2: #1238b8;
+  --funnel-band-1: #2a4fb3;
+  --funnel-band-2: #172d6b;
+  --funnel-glow: rgba(59, 116, 255, 0.35);
+  --funnel-drop: #ff6b74;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --font-sans: var(--font-inter);
+}
+
+html,
+body {
+  background: var(--shell);
+  color: var(--fg);
+}
+
+body {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-feature-settings: "tnum" 1;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cartão de vidro: fundo translúcido, borda clara por dentro e sombra macia */
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 0 1px var(--glass-ring), var(--glass-shadow);
+}
+
+/* Moldura preta com brilho azul embaixo (barra lateral) */
+.shell {
+  background:
+    radial-gradient(120% 60% at 30% 108%, rgba(31, 94, 255, 0.55) 0%, rgba(31, 94, 255, 0.12) 38%, transparent 62%),
+    linear-gradient(180deg, #0b0c10 0%, #050608 55%, #04060d 100%);
+}
+
+/* Pílula de vidro escuro: itens da barra lateral */
+.glass-pill {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -8px 16px rgba(0, 0, 0, 0.25),
+    0 8px 24px -10px rgba(0, 0, 0, 0.8);
+}
+
+/* Botão redondo de vidro (ícones da moldura) */
+.glass-orb {
+  background:
+    radial-gradient(70% 60% at 35% 25%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.08) 45%, transparent 70%),
+    linear-gradient(180deg, #3b3f4a 0%, #15171d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.5),
+    0 10px 24px -8px rgba(0, 0, 0, 0.9);
+}
+
+/* Etiqueta de vidro claro (porcentagem do funil) */
+.glass-chip {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5ff 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.35),
+    0 8px 22px -8px rgba(10, 42, 158, 0.55),
+    inset 0 -2px 4px rgba(31, 94, 255, 0.08);
+}
