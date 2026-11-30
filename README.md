@@ -27,8 +27,8 @@ Cada pessoa sobe a própria cópia, com o próprio banco: nenhum dado é compart
 ### 1. Baixe o código
 
 ```bash
-git clone https://github.com/SEU-USUARIO/utms-labs.git
-cd utms-labs
+git clone https://github.com/DMCNmateus/utmost-labs.git
+cd utmost-labs
 npm install
 cp .env.example .env.local
 ```
